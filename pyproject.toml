@@ -23,6 +23,8 @@ dependencies = [
     "python-dotenv",
     "tenacity",
     "langsmith",
+    "mcp>=1.30.0",
+    "langchain-openai>=1.8.11",
 ]
 
 [project.optional-dependencies]
@@ -48,7 +50,7 @@ asyncio_mode = "auto"
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
