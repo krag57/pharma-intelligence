@@ -6,7 +6,7 @@ from pharma_intelligence.tools.clinicaltrials.client import ClinicalTrialsClient
 client = ClinicalTrialsClient()
 
 @tool
-def search_clinical_trials(query: str,page_size: int = 10) -> dict:
+def search_clinical_trials(query: str,page_size: int = 10) -> list[dict]:
     """
     Search ClinicalTrials.gov for clinical trials.
 
@@ -18,7 +18,7 @@ def search_clinical_trials(query: str,page_size: int = 10) -> dict:
     """
     try:
         clinical_trials=client.search_studies(query,page_size)
-        return clinical_trials
+        return [trial.model_dump() for trial in clinical_trials]
     except Exception as e:
         return {"error": str(e),"query": query}
     
@@ -35,7 +35,7 @@ def retrive_a_trial(nct_id: str) -> dict:
     try:
         trial=client.get_study(nct_id)
 
-        return trial
+        return trial.model_dump()
     except Exception as e:
         return {"error": str(e),"nct_id": nct_id}
     
